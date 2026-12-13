@@ -1,17 +1,25 @@
 <!doctype html>
 <html lang="es">
 <meta charset="utf-8">
+<script>
+// Política de contenido para la web: solo carga Google Fonts y no puede enviar datos a ningún servidor.
+// Dentro de claude.ai no se pone: allí manda la de claude.ai y la app necesita su conexión.
+if(/\.github\.io$|^127\.0\.0\.1$/.test(location.hostname)){const m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';
+  m.content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; base-uri 'none'; form-action 'none'";document.head.append(m);}
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fundamento</title>
 <meta name="claude:search" content="Fundamento es una herramienta para auditorías ambientales y de seguridad y salud ocupacional en obras de Panamá. Cada hallazgo se asocia a hallazgos tipo de un catálogo que muestra el fundamento legal incumplido: norma, artículo y texto literal. Genera un informe imprimible y exporta los datos en JSON y CSV.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox=%220 0 64 70%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect x=%225%22 y=%220%22 width=%2228%22 height=%2220%22 rx=%224%22 fill=%22%23d6322b%22/%3E%3Crect x=%220%22 y=%2210%22 width=%2264%22 height=%2260%22 rx=%2214%22 fill=%22%230b4f6c%22/%3E%3Cpath d=%22M40.5 22.5C39 19.5 36 18 32 18C27.5 18 24.5 20.5 24.5 24C24.5 28 28.5 29.5 33 31C37.5 32.5 41 34.5 41 38.5C41 41.5 38.5 43.5 35 44.5C33.4 45 31.8 45.6 30.6 46.3M23.5 55.5C25 58.5 28 60 32 60C36.5 60 39.5 57.5 39.5 54C39.5 50 35.5 48.5 31 47C26.5 45.5 23 43.5 23 39.5C23 36.5 25.5 34.5 29 33.5C30.6 33 32.2 32.4 33.4 31.7%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%224.6%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b4f6c" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b3446" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
 <style>
 /* Fundamento: sistema visual propio (azul petróleo, rojo de acento, Source Serif 4 + Inter). */
 :root{
-  --bg:#ffffff; --surface:#ffffff; --surface-2:#e6eef2; --ink:#121212; --muted:#4f5b62; --line:#d9e1e5; --line-strong:#7a868d;
+  --bg:#f3f6f8; --surface:#ffffff; --surface-2:#e6eef2; --ink:#121212; --muted:#4f5b62; --line:#d9e1e5; --line-strong:#7a868d;
   --accent:#0b4f6c; --accent-ink:#ffffff; --accent-soft:#e6eef2;
   --red:#d6322b; --red-ink:#ffffff;
   --band:#0b4f6c; --band-ink:#ffffff; --band-muted:#d3e3ea; --band-line:rgba(255,255,255,.28);
@@ -49,7 +57,12 @@ h1{font-size:1.6rem;line-height:1.05}
 h2{font-size:1.5rem}
 h3{font-size:1.22rem}
 h4{font-size:1.05rem}
-.page-head h2,.hoja .membrete h2{font-size:clamp(32px,2.2vw + 18px,44px);line-height:1.05;letter-spacing:-.01em}
+.page-head h2{font-size:2.125rem;line-height:1.12;letter-spacing:-.01em}
+.hoja .membrete h2{font-size:2.5rem;line-height:1.05;letter-spacing:-.01em}
+p,li,blockquote{text-wrap:pretty}
+::selection{background:var(--accent);color:var(--accent-ink)}
+html{scrollbar-color:var(--line-strong) transparent;accent-color:var(--accent)}
+input,textarea{caret-color:var(--accent)}
 p{margin:0}
 a{color:var(--accent);text-underline-offset:2px}
 .mono{white-space:nowrap}
@@ -71,6 +84,7 @@ header.top .mode{border-color:var(--band-line);color:var(--band-ink);background:
 header.top .mode.local{color:var(--pend);border-color:var(--pend);background:var(--pend-bg)}
 nav.tabs{display:flex;flex-wrap:wrap;gap:2px 6px}
 nav.tabs a{text-decoration:none;color:var(--band-muted);min-height:var(--t);padding:0 12px;display:inline-flex;align-items:center;font-weight:500;font-size:.95rem;border-bottom:3px solid transparent}
+nav.tabs .ic{display:none}
 nav.tabs a:hover{color:var(--band-ink);border-bottom-color:var(--band-line)}
 nav.tabs a[aria-current="page"]{color:var(--band-ink);font-weight:600;border-bottom-color:var(--red)}
 header.top :focus-visible{outline:3px solid var(--band-ink);outline-offset:-3px}
@@ -94,11 +108,14 @@ input[type=text],input[type=search],input[type=date],select,textarea{background:
 textarea{min-height:88px;resize:vertical}
 ::placeholder{color:var(--muted);opacity:1}
 button,.btn{cursor:pointer;border:1px solid var(--line-strong);background:var(--surface);border-radius:8px;padding:8px 16px;min-height:var(--t);font-weight:600;font-size:.95rem;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-button:hover{background:var(--surface-2)}
+button,.btn,tr.click td,nav.tabs a{transition:background-color .15s,border-color .15s,color .15s}
+button:hover,.btn:hover{background:var(--surface-2)}
+button:not(:disabled):active,.btn:active{background:var(--line)}
 button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-button.primary:hover{background:var(--accent);filter:brightness(1.12)}
+button.primary:not(:disabled):hover{background:color-mix(in srgb,var(--accent) 88%,var(--ink))}
+button.primary:not(:disabled):active{background:color-mix(in srgb,var(--accent) 76%,var(--ink))}
 button.danger{color:var(--bad);border-color:var(--bad)}
-button.link{border:none;background:none;padding:2px 4px;min-height:0;color:var(--accent);text-decoration:underline;font-weight:500}
+button.link{border:none;background:none;padding:2px 4px;min-height:28px;text-align:left;justify-content:flex-start;text-underline-offset:2px;color:var(--accent);text-decoration:underline;font-weight:500}
 button.mini{padding:4px 12px;font-size:.88rem}
 button:disabled{opacity:.5;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -157,12 +174,27 @@ dl.def dd{margin:0;min-width:0}
 /* citas: norma y artículo en serif; texto literal como cita sangrada */
 .cita{border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
 .cita-head{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.cita-head strong{min-width:0}
 .cita-head strong,.hoja ol.normas>li>strong{font-family:var(--font-head);font-weight:600;font-size:1.08rem}
 blockquote.lit{margin:2px 0 0 2px;padding:4px 0 4px 16px;border-left:4px solid var(--surface-2);white-space:pre-wrap;font-size:.95rem;line-height:1.6}
 .meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.84rem;color:var(--muted)}
 .aviso{font-size:.9rem;color:var(--pend);background:var(--pend-bg);padding:6px 10px;border-radius:6px}
 .ambito{font-size:.9rem;color:var(--muted)}
-.lista-citas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.lista-citas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+/* dentro de un panel o de un tipo del catálogo, las citas se separan con una línea: no son tarjetas dentro de tarjetas */
+:is(.lista-citas,.tipo-body) .cita{border:none;border-top:1px solid var(--line);border-radius:0;background:none;padding:16px 0}
+.movida{animation:movida .9s ease-out}
+@keyframes movida{from{background-color:var(--accent-soft)}}
+details.nota{flex:1 1 100%}
+details.nota>summary{padding-block:8px;color:var(--accent);font-weight:500;font-size:.9rem;width:fit-content}
+/* editor: guardar siempre a la vista */
+.acciones{position:sticky;bottom:0;z-index:10;background:var(--bg);border-top:1px solid var(--line);padding-block:12px max(12px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px}
+main:has(.acciones){padding-bottom:0}
+/* si el mensaje ya se ve junto al campo, el de la barra queda solo para el lector de pantalla */
+main:has(.err-campo) .acciones>.err{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html:has(.acciones){scroll-padding-bottom:150px}
+.pasos{margin:0;padding-left:1.3em;text-align:left;max-width:56ch;display:flex;flex-direction:column;gap:6px;color:var(--ink)}
+.pasos li::marker{font-weight:600;color:var(--accent)}
 .ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 details>summary{cursor:pointer}
 details.tipo{border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
@@ -177,6 +209,8 @@ details.tipo[open]>summary{border-bottom:1px solid var(--line)}
 .lista-sel{max-height:52vh;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:4px 12px}
 dialog{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);padding:0;width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 48px);box-shadow:0 20px 50px rgba(8,24,32,.25)}
 dialog::backdrop{background:rgba(8,24,32,.55)}
+dialog[open]{animation:abre .2s cubic-bezier(.16,1,.3,1)}
+@keyframes abre{from{transform:translateY(10px)}}
 .dlg{padding:22px;display:flex;flex-direction:column;gap:14px}
 .dlg-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .dlg-head h3{font-size:1.4rem}
@@ -187,12 +221,48 @@ dialog::backdrop{background:rgba(8,24,32,.55)}
 .dlg-vivo{font-size:.92rem}
 .dlg-vivo.err{color:var(--bad)}
 a.volver{display:inline-flex;align-items:center;min-height:var(--t);font-weight:500}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:10px;font-size:.94rem;z-index:50;max-width:calc(100vw - 32px)}
+.toast{transition:opacity .15s;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:10px;font-size:.94rem;z-index:50;max-width:calc(100vw - 32px)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 html{scroll-padding-top:150px}
 main h2,main section{scroll-margin-top:150px}
-@media (max-width:700px){header.top{position:static}html{scroll-padding-top:0}main h2,main section{scroll-margin-top:0}}
-@media (max-width:520px){.page-head h2,.hoja .membrete h2{font-size:30px}.hoja{padding:18px}.panel{padding:16px}nav.tabs a{padding:0 8px}}
+/* escritorio: marca, secciones y estado en una sola fila */
+@media (min-width:1100px){
+  header.top .wrap{display:flex;align-items:center;gap:28px;min-height:72px}
+  .top-row{display:contents}.top-row .grow{display:none}
+  nav.tabs{order:1;align-self:stretch;align-items:stretch}nav.tabs a{border-top:3px solid transparent}
+  header.top .mode{order:2;margin-left:auto}
+  html{scroll-padding-top:92px}main h2,main section{scroll-margin-top:92px}}
+@media (max-width:700px),(max-height:500px){header.top{position:static}html{scroll-padding-top:0}main h2,main section{scroll-margin-top:0}}
+/* teléfono: secciones abajo, al alcance del pulgar, y tablas como fichas. Solo pantalla: la hoja impresa conserva sus tablas */
+@media screen and (max-width:700px){
+  .largo,.brand .sub{display:none}
+  .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .top-row{padding-block:8px;gap:8px}.top-row .grow{display:none}header.top .mode{margin-left:auto;font-size:.8rem;padding:3px 9px}.brand{gap:10px}.brand .logo{width:30px;height:33px}.brand h1{font-size:1.35rem}
+  main{padding-block:20px calc(88px + env(safe-area-inset-bottom,0px));gap:20px}
+  nav.tabs{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:var(--band);border-top:1px solid var(--band-line);padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+  nav.tabs a{flex-direction:column;justify-content:center;gap:2px;min-height:60px;padding:4px 2px;font-size:.8rem;border-bottom:none;border-top:3px solid transparent}
+  nav.tabs a[aria-current="page"]{border-top-color:var(--red)}
+  nav.tabs .ic{display:block}
+  html{scroll-padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  body:has(.acciones) nav.tabs{display:none}
+  .acciones .row>.primary{flex:1 1 auto}
+  .toast{bottom:calc(76px + env(safe-area-inset-bottom,0px));width:max-content}
+  body:has(.acciones) .toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+  .page-head{padding-bottom:14px}.page-head h2{font-size:1.75rem}.hoja .membrete h2{font-size:1.9rem}
+  main .hoja{padding:18px}.panel{padding:16px}
+  .tbl{border:none;background:none;overflow:visible;border-radius:0}
+  .tbl table,.tbl tbody{display:block}
+  .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .tbl tr{display:flex;flex-wrap:wrap;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+  .tbl tr+tr{margin-top:10px}
+  .tbl td{flex:1 1 100%;min-width:0;border:none;padding:0;text-align:left;white-space:normal}
+  .tbl td[data-l]::before{content:attr(data-l) ": ";color:var(--muted)}
+  .tbl td:has(>.pill){flex:0 0 auto}
+  .tbl td:first-child,.tbl td:first-child button{font-weight:600}
+  .tbl td:first-child button{padding:0;font-size:1.02rem}
+}
+/* dedo: ningún control pequeño */
+@media (pointer:coarse){button.link,.chip button,.toast button{min-height:var(--t)}.thumbs button.link{min-width:var(--t)}details>summary{padding-block:11px}.notice>summary{padding-block:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* contraste forzado: se pierden fondos y sombras; la gravedad elegida se marca con contorno */
 @media (forced-colors:active){
@@ -207,6 +277,7 @@ main h2,main section{scroll-margin-top:150px}
 .hoja .membrete{display:flex;flex-direction:column;gap:10px}
 .hoja .marca-inf{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
 .hoja .marca-inf .logo{width:30px;height:33px;flex-shrink:0}
+.hoja .marca-inf p{line-height:1.35}
 .hoja .marca-inf strong{font-family:var(--font-head);font-weight:600;font-size:1.2rem}
 .hoja .marca-inf span{color:var(--muted);font-size:.9rem}
 .hoja .hz{border-top:1px solid var(--line);padding-top:22px;display:flex;flex-direction:column;gap:12px}
@@ -260,7 +331,10 @@ body.solo-informe .hoja tr,body.solo-informe .hoja li,body.solo-informe .hoja im
       <span id="modo" class="mode" role="status">Cargando…</span>
     </div>
     <nav class="tabs" id="nav" aria-label="Secciones">
-      <a href="#auditorias">Auditorías</a><a href="#catalogo">Catálogo</a><a href="#informe">Informe</a><a href="#respaldo">Respaldo e importación</a>
+      <a href="#auditorias"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9zM9 5.5H6V20h12V5.5h-3M9 13l2 2 4-4"/></svg><span>Auditorías</span></a>
+      <a href="#catalogo"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg><span>Catálogo</span></a>
+      <a href="#informe"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4V20.5H6zM14 3.5v4h4M9 12h6M9 16h6"/></svg><span>Informe</span></a>
+      <a href="#respaldo"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10M8 10.5l4 4 4-4M4.5 16v3.5h15V16"/></svg><span>Respaldo<span class="largo"> e importación</span></span></a>
     </nav>
   </div>
 </header>
@@ -824,12 +898,17 @@ dlg.addEventListener('close',()=>{const f=dlgAlCerrar;dlgAlCerrar=null;if(f)try{
 
 /* ============ Componentes ============ */
 function pageHead(titulo,lead,...acciones){return h('div',{class:'page-head'},h('div',{class:'stack',style:'gap:2px'},h('h2',{tabindex:'-1',text:titulo}),lead?h('p',{class:'lead',text:lead}):null),acciones.length?h('div',{class:'row'},acciones):null);}
-function tabla(titulo,heads,filas){return h('div',{class:'tbl',tabindex:'0',role:'region','aria-label':titulo+' (con desplazamiento)'},h('table',{'aria-label':titulo},h('thead',null,h('tr',null,heads.map(t=>Array.isArray(t)?h('th',{class:t[1],text:t[0]}):h('th',{text:t})))),h('tbody',null,filas)));}
+const anchoFicha=matchMedia('(max-width:700px)');anchoFicha.addEventListener('change',()=>{if(document.querySelector('#main .tbl'))render();});
+/** heads: 'Texto' o ['Texto',clase]. En teléfono cada fila es una ficha y la celda lleva su título (data-l); la clase sl lo omite. Los roles se ponen a mano porque display:flex se los quita a la tabla. */
+function tabla(titulo,heads,filas){const hs=heads.map(t=>[t].flat());
+  for(const f of filas){f.setAttribute('role','row');[...f.cells].forEach((c,i)=>{c.setAttribute('role','cell');if(i&&hs[i][1]!=='sl')c.dataset.l=hs[i][0];});}
+  const fichas=anchoFicha.matches;// como fichas no hay desplazamiento: sin parada de teclado
+  return h('div',fichas?{class:'tbl'}:{class:'tbl',tabindex:'0',role:'region','aria-label':titulo+' (con desplazamiento)'},h('table',{role:'table','aria-label':titulo},h('thead',{role:'rowgroup'},h('tr',{role:'row'},hs.map(([x,c])=>h('th',{role:'columnheader',class:c,text:x})))),h('tbody',{role:'rowgroup'},filas)));}
 // Fila clicable: el botón de la primera celda es el control de teclado; el clic en la fila es solo para ratón.
 function filaClic(fn,primera,...celdas){return h('tr',{class:'click',onclick:e=>{if(!e.target.closest('button'))fn();}},h('td',null,h('button',{class:'link',type:'button',onclick:fn},primera)),celdas);}
 function avisoPendientes(){const t=textoPendientes(IDX.citaPorId.values());if(!t||t.startsWith('Todas'))return null;
   return h('div',{class:'notice'},h('strong',null,t+'. '),'Catálogo versión '+IDX.version+'. El texto es literal, cotejado automáticamente con el archivo fuente; las marcadas "Parcial" conviene revisarlas contra el PDF.');}
-function avisosAmbitoGenerales(){return h('div',{class:'notice info'},h('strong',null,'Ámbito de aplicación'),h('ul',null,
+function avisosAmbitoGenerales(){return h('details',{class:'notice info'},h('summary',null,h('strong',null,'Ámbito de aplicación: a qué obras aplica cada norma')),h('ul',null,
   h('li',{text:'Los Acuerdos 148 de 2006 y 34 de 2009 (y el Decreto Alcaldicio 4113) rigen solo en el distrito de Panamá.'}),
   h('li',{text:'La Ley 33 de 2018 y la Ley 276 de 2021 excluyen a la ACP y a sus contratistas; la Ley 6 de 2007 excluye solo a la ACP.'}),
   h('li',{text:'Las normas internas de la ACP solo son obligatorias en áreas bajo responsabilidad de la ACP.'}),
@@ -840,7 +919,7 @@ function citaNodo(c,opts){opts=opts||{};const aviso=opts.aud?avisoAmbito(c,opts.
     h('div',{class:'meta'},h('span',null,'Archivo: '+c.archivo),h('span',null,'Página: '+(c.pagina||'—')),h('span',null,'Fuente: '+(c.fuente==='OCR'?'OCR':'texto del PDF')),h('span',null,'Tipo: '+c.tipo)),
     c.nota&&c.nota!=='extra'?h('p',{class:'ambito',text:'Nota del catálogo: '+c.nota}):null];
   return h('div',{class:'cita'},
-    h('div',{class:'cita-head'},opts.num?h('span',{class:'mono',text:opts.num+'.'}):null,h('strong',{text:c.norma+', '+c.articulo}),c.extra?h('span',{class:'tag extra'},'Extra'):null,opts.manual?h('span',{class:'tag extra'},'Agregada a mano'):null,tagEstado(c),c.situacion?h('span',{class:'pill p-amarillo',text:'Cotejo: sin verificar'}):pillVerif(c.verificacion),h('span',{class:'mono small muted',text:c.citaId})),
+    h('div',{class:'cita-head'},h('strong',{text:(opts.num?opts.num+'. ':'')+c.norma+', '+c.articulo}),c.extra?h('span',{class:'tag extra'},'Extra'):null,opts.manual?h('span',{class:'tag extra'},'Agregada a mano'):null,tagEstado(c),c.situacion?h('span',{class:'pill p-amarillo',text:'Cotejo: sin verificar'}):pillVerif(c.verificacion),h('span',{class:'mono small muted',text:c.citaId})),
     c.situacion?h('p',{class:'aviso',role:'note',text:AVISO_SITUACION[c.situacion]}):null,
     c.ambito?h('p',{class:'ambito',text:'Ámbito: '+c.ambito}):null,
     aviso?h('p',{class:'aviso',role:'note',text:aviso}):null,
@@ -856,15 +935,20 @@ VIEWS.auditorias=()=>{
   const auds=Store.all('auditorias').sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||'')||(b.creada||'').localeCompare(a.creada||''));
   const nueva=h('button',{class:'primary',type:'button',id:'au-nueva',onclick:()=>dialogoAuditoria(null)},'Nueva auditoría');
   const filas=auds.map(a=>{const hs=hzDe(a.id);const bor=hs.filter(x=>x.borrador).length;
-    return filaClic(()=>{location.hash='#auditoria/'+a.id;},nombreAud(a),h('td',{class:'mono',text:fmt(a.fecha)}),h('td',{text:a.lugar||'—'}),h('td',{text:a.auditor||'—'}),h('td',{class:'n'},String(hs.length),bor?h('span',{class:'tag bor',style:'margin-left:6px'},bor+' borr.'):null));});
+    return filaClic(()=>{location.hash='#auditoria/'+a.id;},nombreAud(a),h('td',{class:'mono',text:fmt(a.fecha)}),h('td',{text:a.lugar||'—'}),h('td',{text:a.auditor||'—'}),h('td',{class:'n'},String(hs.length),bor?h('span',{class:'tag bor',style:'margin-left:6px'},pl(bor,'borrador','borradores')):null));});
   const hu=huerfanos(Store.all('auditorias'),Store.all('hallazgos_auditoria')).length;
-  return [pageHead('Auditorías','Cada auditoría reúne los hallazgos de una visita. En cada hallazgo eliges uno o varios hallazgos tipo del catálogo y la app arma la normativa incumplida con su texto literal.',nueva),
+  return [pageHead('Auditorías',null,nueva),
     Store.sinBase?h('div',{class:'notice',role:'alert'},'No se pudo abrir tu espacio de claude.ai: lo que registres ahora queda solo en este navegador y no aparecerá en tu cuenta. Recarga la página o exporta un respaldo. ',h('button',{type:'button',id:'recargar',onclick:()=>location.reload()},'Recargar')):null,
     Store.sinCuenta?h('div',{class:'notice',text:'No se pudo identificar tu cuenta de claude.ai: los datos se guardan solo en este navegador. Exporta respaldos.'}):null,
     Store.sinLocal?h('div',{class:'notice',text:'Este navegador no deja guardar datos: lo que registres se pierde al cerrar. Exporta un respaldo antes de salir.'}):null,
     hu?h('div',{class:'notice'},hu+(hu===1?' hallazgo no tiene':' hallazgos no tienen')+' auditoría. ',h('a',{href:'#respaldo'},'Recupéralos en Respaldo e importación.')):null,
     auds.length?tabla('Auditorías',['Proyecto · empresa','Fecha','Lugar','Auditor',['Hallazgos','n']],filas)
-      :h('div',{class:'empty'},h('strong',null,'Todavía no hay auditorías'),h('p',null,'Crea la primera con "Nueva auditoría" o importa hallazgos desde Vigía en Respaldo e importación.'))];};
+      :h('div',{class:'empty'},h('strong',null,'Todavía no hay auditorías'),h('ol',{class:'pasos'},
+        h('li',{text:'Crea una auditoría con los datos de la visita.'}),
+        h('li',{text:'Agrega cada hallazgo con su foto y elige el hallazgo tipo: la app trae la norma, el artículo y el texto literal.'}),
+        h('li',{text:'Abre el informe y descárgalo.'})),
+        h('p',null,'¿Ya tienes hallazgos en Vigía o un respaldo? ',h('a',{href:'#respaldo'},'Impórtalos aquí.'))),
+    auds.length&&Store.mode==='local'&&!Store.sinLocal?h('p',{class:'muted small'},'Tus auditorías están solo en este navegador. ',h('a',{href:'#respaldo'},'Exporta un respaldo'),' al terminar cada visita.'):null];};
 
 function selSiNo(id,val){return h('select',{id},['','si','no'].map(v=>h('option',{value:v,text:SINO[v],selected:val===v})));}
 function ultimoAuditor(){const a=Store.all('auditorias').filter(x=>x.auditor).sort((x,y)=>(y.creada||'').localeCompare(x.creada||''))[0];return a?a.auditor:'';}
@@ -904,19 +988,19 @@ VIEWS.auditoria=id=>{const a=audDe(id);if(!a)return noEncontrado('Auditoría no 
     const si=h('button',{class:'danger',type:'button',onclick:()=>protegido(si,async()=>{
       // Primero la auditoría: si falla, no se pierde nada. Luego sus hallazgos.
       if(!await Store.del('auditorias',a.id))return;let f=0;for(const x of hs)if(!await Store.del('hallazgos_auditoria',x.id))f++;
-      toast(f?'No se pudieron borrar '+f+' hallazgos; quedan sin auditoría en Respaldo e importación.':'Auditoría borrada.');location.hash='#auditorias';},'Borrando…')},'Sí, borrar la auditoría y sus '+hs.length+' hallazgos');
+      toast(f?'No se pudieron borrar '+f+' hallazgos; quedan sin auditoría en Respaldo e importación.':'Auditoría borrada.');location.hash='#auditorias';},'Borrando…')},'Sí, borrar la auditoría'+(hs.length?' y '+pl(hs.length,'hallazgo','hallazgos'):''));
     borrar.replaceWith(si);si.focus();}},'Borrar auditoría');
-  const filas=hs.map(x=>filaClic(()=>{location.hash='#hallazgo/'+x.id;},codigoHz(x.numero),
+  const filas=hs.map(x=>filaClic(()=>{location.hash='#hallazgo/'+x.id;},h('span',{class:'mono'},codigoHz(x.numero)),
     h('td',null,x.borrador?[h('span',{class:'tag bor'},'Borrador'),' ']:null,x.descripcion||h('span',{class:'muted'},'(sin descripción)'),x.origen&&x.origen.codigo?h('div',{class:'muted small',text:'Vigía: '+x.origen.codigo}):null),
     h('td',{text:tiposTxt(x,IDX)||'—'}),h('td',null,pillGrav(x.gravedad)),h('td',null,pillSeg(estadoSeguimiento(x,hoyISO()))),h('td',{class:'small',text:resumenNormativa(x.normativa,x.otro,IDX)||'—'})));
-  return [pageHead(nombreAud(a),null,nuevo,h('a',{class:'btn',href:'#informe/'+a.id},'Ver informe')),
+  return [pageHead(a.proyecto||nombreAud(a),[a.proyecto?a.empresa:'',fmt(a.fecha),a.lugar].filter(Boolean).join(' · '),nuevo,h('a',{class:'btn',href:'#informe/'+a.id},'Ver informe')),
+    ambitoSinDefinir(a)?h('p',{class:'aviso'},'Ámbito sin definir: responde las preguntas de ACP y distrito de Panamá para que las citas digan si aplican. ',h('button',{type:'button',class:'link',id:'au-ambito',onclick:()=>dialogoAuditoria(a)},'Responder')):null,
+    h('section',{class:'stack','aria-labelledby':'au-hz-t'},h('h3',{id:'au-hz-t',text:'Hallazgos ('+hs.length+')'}),
+      hs.length?tabla('Hallazgos de la auditoría',['N.º',['Descripción','sl'],'Hallazgo tipo',['Gravedad','sl'],['Seguimiento','sl'],'Normativa incumplida'],filas)
+        :h('div',{class:'empty'},h('strong',null,'Sin hallazgos'),h('p',null,'Pulsa "Agregar hallazgo" y empieza por la foto o la descripción.'))),
     h('section',{class:'panel','aria-labelledby':'au-datos-t'},h('div',{class:'panel-head'},h('h3',{id:'au-datos-t',text:'Datos de la auditoría'}),h('button',{type:'button',id:'au-editar',onclick:()=>dialogoAuditoria(a)},'Editar datos')),
       h('dl',{class:'def'},[...filasAud(a),['Notas',a.notas]].map(([k,v])=>[h('dt',{text:k}),h('dd',{text:v||'—'})])),
-      ambitoSinDefinir(a)?h('p',{class:'aviso',text:'Ámbito sin definir: responde las preguntas de ACP y distrito de Panamá para que las citas digan si aplican.'}):null,
       a.origen&&a.origen.app==='vigia'?h('p',{class:'muted small',text:'Creada al importar hallazgos de Vigía (contrato '+a.origen.contratoId+').'}):null),
-    h('section',{class:'stack','aria-labelledby':'au-hz-t'},h('h3',{id:'au-hz-t',text:'Hallazgos ('+hs.length+')'}),
-      hs.length?tabla('Hallazgos de la auditoría',['N.º','Descripción','Hallazgo tipo','Gravedad','Seguimiento','Normativa incumplida'],filas)
-        :h('div',{class:'empty'},h('strong',null,'Sin hallazgos'),h('p',null,'Pulsa "Agregar hallazgo" para registrar el primero.'))),
     h('div',{class:'row'},borrar)];};
 /** id: el del hallazgo de la ruta; si es el que se está editando con cambios sin guardar, ofrece copiarlos (hz-err es la región de avisos de guardarHallazgo). */
 function noEncontrado(titulo,id){const sucio=edSucio()&&ed.id===id;
@@ -934,16 +1018,17 @@ const nombreCita=(n,i)=>{const c=citaDe(n,IDX);return 'cita '+(i+1)+(c?': '+c.no
 VIEWS.hallazgo=id=>{
   if(!ed||ed.id!==id){const x=Store.get('hallazgos_auditoria',id);if(!x)return noEncontrado('Hallazgo no encontrado',id);ed=structuredClone(x);edOrig=JSON.stringify(ed);sugOtro=null;}
   const a=audDe(ed.auditoriaId);if(!a)return noEncontrado('Auditoría no encontrada',id);audSel=a.id;
-  const titulo=(ed.nuevo?'Nuevo hallazgo':'Hallazgo '+codigoHz(ed.numero))+' · '+nombreAud(a);
+  const titulo=ed.nuevo?'Nuevo hallazgo':'Hallazgo '+codigoHz(ed.numero);
   const err=h('p',{class:'err',role:'alert',id:'hz-err'});
   /* descripción */
   const fDesc=h('textarea',{id:'hz-desc',value:ed.descripcion,rows:4,oninput:e=>{ed.descripcion=e.target.value;pintaSug();}});
   /* fotos */
   const boxFotos=h('div',{class:'stack'});
   const inFotos=h('input',{type:'file',id:'hz-fotos',accept:'image/jpeg,image/png,image/webp',multiple:true,hidden:true,'aria-label':'Agregar fotos',onchange:async e=>{const files=[...e.target.files];e.target.value='';const edId=ed&&ed.id;fotosEnCurso++;try{
-    const{mal,sinAgregar}=await procesarFotos(files,async f=>({orig:await leerArchivo(f),url:await comprimir(f)}),()=>!!ed&&ed.id===edId,f=>{originales.set(f.url,f.orig);ed.fotos.push({url:f.url});});
+    const{mal,sinAgregar}=await procesarFotos(files,async f=>({orig:await leerArchivo(f),url:await comprimir(f)}),()=>!!ed&&ed.id===edId,f=>{if(Caps.sample)originales.set(f.url,f.orig);ed.fotos.push({url:f.url});});
     if(sinAgregar){toast('No se agregaron '+pl(sinAgregar,'foto','fotos')+': cambiaste de hallazgo mientras se procesaban.');return;}
     if(!boxFotos.isConnected){render();return;}// otra pestaña repintó la pantalla mientras se procesaban
+    if(mal)limpiarErrores(document.getElementById('main'),err);
     err.textContent=mal?'No se pudo procesar '+(mal===1?'una foto':mal+' fotos')+'. Usa JPG, PNG o WebP.':'';pintaFotos();pintaSug();if(files.length-mal>0)vivo((files.length-mal)+(files.length-mal===1?' foto agregada.':' fotos agregadas.'));}finally{fotosEnCurso--;}}});
   const fotosOff=Store.mode==='db'&&!Store.assets;
   function pintaFotos(){fill(boxFotos,
@@ -951,7 +1036,8 @@ VIEWS.hallazgo=id=>{
       h('button',{type:'button',class:'link small','data-k':'qf'+i,'aria-label':'Quitar foto '+(i+1),onclick:()=>{ed.fotos.splice(i,1);pintaFotos();pintaSug();vivo('Foto quitada. Quedan '+ed.fotos.length+'.');enfocar(sel('qf'+i),sel('qf'+(i-1)),'#hz-addfoto');}},'Quitar'));})):h('p',{class:'muted small',text:'Sin fotos.'}),
     ed.fotosRef.length?h('p',{class:'muted small',text:ed.fotosRef.length+(ed.fotosRef.length===1?' foto quedó en Vigía':' fotos quedaron en Vigía')+' (no se pueden abrir desde aquí; se guarda la referencia).'}):null,
     Store.mode==='local'&&!Store.sinLocal&&Store.tamLocal()>ESPACIO_AVISO?h('p',{class:'notice',role:'note',text:'Queda poco espacio en este navegador: lo guardado ya pasa de 3,5 millones de caracteres y el límite suele ser de unos 5 millones. Exporta un respaldo en Respaldo e importación antes de agregar más fotos.'}):null,
-    fotosOff?h('p',{class:'notice',text:'En esta vista no se pueden subir fotos como adjuntos (falta el permiso de adjuntos del artifact).'+(ed.fotos.some(f=>!f.id)?' Las fotos que ya tiene el hallazgo se guardan dentro del registro si caben.':'')}):h('div',null,h('button',{type:'button',id:'hz-addfoto',onclick:()=>inFotos.click()},'Agregar fotos'),inFotos));}
+    fotosOff?h('p',{class:'notice',text:'En esta vista no se pueden subir fotos como adjuntos (falta el permiso de adjuntos del artifact).'+(ed.fotos.some(f=>!f.id)?' Las fotos que ya tiene el hallazgo se guardan dentro del registro si caben.':'')}):h('div',{class:'row'},h('button',{type:'button',id:'hz-addfoto',onclick:()=>{inFotos.removeAttribute('capture');inFotos.click();}},'Agregar fotos'),
+      matchMedia('(pointer:coarse)').matches?h('button',{type:'button',id:'hz-camara',onclick:()=>{inFotos.setAttribute('capture','environment');inFotos.click();}},'Tomar foto'):null,inFotos));}
   /* hallazgos tipo */
   const boxChips=h('div',{class:'stack'});const boxSug=h('div',{class:'row'});const boxOtro=h('div',{class:'stack'});
   function pintaSug(){const fotos=ed.fotos.length>0;const desc=ed.descripcion.trim();
@@ -962,7 +1048,7 @@ VIEWS.hallazgo=id=>{
       Caps.sample&&!ok?h('span',{class:'muted small',id:'hz-sug-nota',text:Caps.imagenes===false?'Escribe una descripción para pedir sugerencias.':'Agrega una foto o una descripción para pedir sugerencias.'}):null);}
   // La casilla "Otro" se crea una sola vez: repintar no le quita el foco.
   const chkOtro=h('input',{type:'checkbox',id:'hz-otro',checked:ed.otro,onchange:e=>{ed.otro=e.target.checked;pintaOtro();pintaNorm();}});
-  const lblOtro=h('label',{class:'chk'},chkOtro,h('span',null,OTRO_TXT,h('span',{class:'muted small',text:' — el hallazgo no encaja en el catálogo; sale sin cita.'})));
+  const lblOtro=h('label',{class:'chk'},chkOtro,h('span',null,OTRO_TXT,h('span',{class:'muted small',text:': el hallazgo no encaja en el catálogo y sale sin cita.'})));
   function pintaChips(){fill(boxChips,
     ed.tipos.length?h('ul',{class:'chips',style:'list-style:none;margin:0;padding:0','aria-label':'Hallazgos tipo elegidos'},ed.tipos.map((tid,i)=>{const t=IDX.tipoPorId.get(tid);
       return h('li',{class:'chip'},h('span',null,h('span',{class:'mono small',text:tid+' '}),t?t.titulo:'(no está en el catálogo)'),h('button',{type:'button',class:'mini','data-k':'qt'+tid,'aria-label':'Quitar '+tid+(t?' '+t.titulo:''),onclick:()=>{
@@ -980,14 +1066,14 @@ VIEWS.hallazgo=id=>{
   function pintaResumen(){resumen.textContent=resumenNormativa(ed.normativa,ed.otro,IDX)||'—';}
   function pintaNorm(){const n=ed.normativa.length;
     fill(boxNorm,n?h('ol',{class:'lista-citas','aria-label':'Citas elegidas'},ed.normativa.map((x,i)=>{const c=citaDe(x,IDX);const nom=nombreCita(x,i);
-      const mover=(d)=>{ed.normativa=moverCita(ed.normativa,i,d);pintaNorm();const j=i+d;vivo('Cita movida a la posición '+(j+1)+' de '+n+'.');enfocar(sel((d<0?'up':'dn')+x.citaId),sel((d<0?'dn':'up')+x.citaId));};
+      const mover=(d)=>{ed.normativa=moverCita(ed.normativa,i,d);pintaNorm();const j=i+d;const li=boxNorm.querySelectorAll('.lista-citas>li')[j];if(li)li.classList.add('movida');vivo('Cita movida a la posición '+(j+1)+' de '+n+'.');enfocar(sel((d<0?'up':'dn')+x.citaId),sel((d<0?'dn':'up')+x.citaId));};
       const ctrl=h('div',{class:'ctrl'},
         h('button',{type:'button',class:'mini','data-k':'up'+x.citaId,disabled:i===0,'aria-label':'Subir '+nom,onclick:()=>mover(-1)},'Subir'),
         h('button',{type:'button',class:'mini','data-k':'dn'+x.citaId,disabled:i===n-1,'aria-label':'Bajar '+nom,onclick:()=>mover(1)},'Bajar'),
         h('button',{type:'button',class:'mini danger','data-k':'rm'+x.citaId,'aria-label':'Quitar '+nom,onclick:()=>{ed.normativa=renumerar(ed.normativa.filter((_,j)=>j!==i));pintaNorm();vivo('Cita quitada. Quedan '+ed.normativa.length+'.');
           const sig=ed.normativa[i]||ed.normativa[i-1];enfocar(sig&&sel('rm'+sig.citaId),'#hz-addcita');}},'Quitar'),
-        c&&c.situacion==='cambio'?h('button',{type:'button',class:'mini','data-k':'us'+x.citaId,'aria-label':'Usar el texto actual del catálogo en '+nom,onclick:()=>{x.copia=copiaDe(IDX.citaPorId.get(x.citaId));pintaNorm();vivo('Cita '+(i+1)+' actualizada con el texto actual del catálogo. Recuerda guardar el hallazgo.');enfocar(sel('nt'+x.citaId));}},'Usar el texto actual del catálogo'):null,
-        h('label',{class:'f',style:'flex:1 1 260px'},'Nota del auditor sobre la cita '+(i+1)+' (opcional)',h('input',{type:'text',value:x.nota,'data-k':'nt'+x.citaId,oninput:e=>{x.nota=e.target.value;}})));
+        c&&c.situacion==='cambio'?h('button',{type:'button',class:'mini','data-k':'us'+x.citaId,'aria-label':'Usar el texto actual del catálogo en '+nom,onclick:()=>{x.copia=copiaDe(IDX.citaPorId.get(x.citaId));pintaNorm();vivo('Cita '+(i+1)+' actualizada con el texto actual del catálogo. Recuerda guardar el hallazgo.');enfocar(sel('nn'+x.citaId));}},'Usar el texto actual del catálogo'):null,
+        h('details',{class:'nota',open:!!x.nota||!!boxNorm.querySelector('details[open]>'+sel('nn'+x.citaId))},h('summary',{'data-k':'nn'+x.citaId},'Nota del auditor sobre la cita '+(i+1)),h('input',{type:'text',value:x.nota,'data-k':'nt'+x.citaId,'aria-label':'Nota del auditor sobre la cita '+(i+1)+' (opcional)',oninput:e=>{x.nota=e.target.value;}})));
       return h('li',null,c?citaNodo(c,{num:i+1,aud:a,plegado:true,manual:x.manual,extra:ctrl}):h('div',{class:'cita'},h('p',{class:'aviso',text:(i+1)+'. La cita '+x.citaId+' ya no está en el catálogo.'}),ctrl));}))
       :h('p',{class:'muted small',text:ed.otro?'Sin citas: el hallazgo se marcó como "Otro (sin cita)".':'Sin citas. Elige un hallazgo tipo y sus citas se cargan solas.'}),
       h('div',{class:'row'},h('button',{type:'button',id:'hz-addcita',onclick:()=>dialogoCitas()},'Agregar cita del catálogo'),
@@ -1020,14 +1106,14 @@ VIEWS.hallazgo=id=>{
     h('section',{class:'panel','aria-labelledby':'s-fotos'},h('h3',{id:'s-fotos',text:'Fotos'}),boxFotos),
     h('section',{class:'panel','aria-labelledby':'s-tipos'},h('h3',{id:'s-tipos',text:'Hallazgos tipo'}),
       Caps.sample?h('p',{class:'muted small',text:'Claude solo propone hallazgos tipo del catálogo; tú marcas cuáles agregar. Las citas siempre salen del catálogo.'}):null,boxSug,boxChips,lblOtro,boxOtro),
+    h('section',{class:'panel','aria-labelledby':'s-grav'},h('h3',{id:'s-grav',text:'Gravedad'}),grupoGrav,notaGrav),
     h('section',{class:'panel','aria-labelledby':'s-norm'},h('h3',{id:'s-norm',text:'Citas incumplidas'}),
       h('p',{class:'muted small',text:'Se precargan las citas principales de cada hallazgo tipo en su orden, sin repetir una misma norma y artículo. Puedes quitarlas, reordenarlas, agregar otras del catálogo (incluidas las extra) y anotar cada una. El texto de las citas no se edita.'}),boxNorm,
       h('div',{class:'stack',style:'gap:2px'},h('h4',{text:'Normativa incumplida (resumen generado)'}),resumen)),
-    h('section',{class:'panel','aria-labelledby':'s-grav'},h('h3',{id:'s-grav',text:'Gravedad'}),grupoGrav,notaGrav),
     h('section',{class:'panel','aria-labelledby':'s-seg'},h('h3',{id:'s-seg',text:'Seguimiento'}),eSeg,
       h('label',{class:'f'},'Acción correctiva',fAcc),
       h('div',{class:'row'},h('label',{class:'f w2'},'Responsable',fResp),h('label',{class:'f w1'},'Plazo',fPlazo),h('label',{class:'f w1'},'Fecha de cierre',fCierre))),
-    err,h('div',{class:'row'},bG,bC,bB)];};
+    bB?h('div',{class:'row'},bB):null,h('div',{class:'acciones'},err,h('div',{class:'row'},bG,bC))];};
 let fotosEnCurso=0;// fotos que aún se están reduciendo: guardar ahora las perdería
 let guardando=false;// guardado en curso: el editor queda inert y no se admite otro guardado ni salir
 /** Tras un fallo, si el foco quedó en el cuerpo (el editor estaba inert), lo devuelve al control que lo tenía o a Guardar. Espera a que protegido rehabilite el botón. */
@@ -1168,9 +1254,9 @@ VIEWS.catalogo=()=>{
     if(!r.length)fill(lista,h('div',{class:'empty'},h('strong',null,'Nada coincide'),h('p',null,'Prueba otras palabras o quita el filtro de tema.')));}
   const fq=h('input',{type:'search',id:'cat-q',value:catQ,placeholder:'Ej.: aceite, extintor, Acuerdo 148',oninput:e=>{catQ=e.target.value;pinta();}});
   pinta();
-  return [pageHead('Catálogo de hallazgos tipo','Consulta por tema cada hallazgo tipo con sus citas: norma, artículo, texto literal, archivo, página, fuente, tipo, ámbito y resultado del cotejo.'),
-    avisoPendientes(),avisosAmbitoGenerales(),
-    h('div',{class:'row'},h('label',{class:'f w2'},'Buscar por palabra',fq),h('label',{class:'f w1'},'Tema',selTema('cat-tema',catTema,e=>{catTema=e.target.value;pinta();}))),cuenta,lista];};
+  return [pageHead('Catálogo de hallazgos tipo','Busca por palabra o tema y abre un hallazgo tipo para ver sus normas con el texto literal, la página y el cotejo.'),
+    h('div',{class:'row'},h('label',{class:'f w2'},'Buscar por palabra',fq),h('label',{class:'f w1'},'Tema',selTema('cat-tema',catTema,e=>{catTema=e.target.value;pinta();}))),
+    avisoPendientes(),avisosAmbitoGenerales(),cuenta,lista];};
 
 /* --- Informe --- */
 /** Copia del logo de la cabecera (SVG sin ids) para el membrete del informe */
@@ -1182,7 +1268,7 @@ function informeNodo(a,hs,hoy){
     h('header',{class:'membrete'},h('div',{class:'marca-inf'},logoNodo(),h('p',null,h('strong',{text:'Fundamento'}),h('br'),h('span',{text:'Normativa SSOA Panamá · Auditoría ambiental y SSOA'}))),h('h2',{text:'Informe de auditoría'}),
       h('dl',{class:'def'},[...filasAud(a),['Emitido',fmt(hoy)]].map(([k,v])=>[h('dt',{text:k}),h('dd',{text:v||'—'})])),
       ambitoSinDefinir(a)?h('p',{class:'aviso',text:'Ámbito sin definir: falta responder si la obra es de la ACP, de un contratista de la ACP o en el distrito de Panamá. Las citas afectadas lo indican.'}):null),
-    h('section',{'aria-label':'Resumen'},h('h3',{text:'Resumen de hallazgos'}),hs.length?tabla('Resumen de hallazgos',['N.º','Descripción','Gravedad','Seguimiento','Normativa incumplida'],
+    h('section',{'aria-label':'Resumen'},h('h3',{text:'Resumen de hallazgos'}),hs.length?tabla('Resumen de hallazgos',['N.º',['Descripción','sl'],['Gravedad','sl'],['Seguimiento','sl'],'Normativa incumplida'],
       hs.map(x=>h('tr',null,td(codigoHz(x.numero),'mono'),td(x.descripcion||'—'),h('td',null,pillGrav(x.gravedad)),h('td',null,pillSeg(estadoSeguimiento(x,hoy))),td(resumenNormativa(x.normativa,x.otro,IDX)||'—')))):h('p',{class:'muted',text:'Sin hallazgos registrados.'})),
     hs.map(x=>{const fotos=x.fotos.map(f=>safeImg(f.url)).filter(Boolean);
       return h('section',{class:'hz','aria-label':'Hallazgo '+codigoHz(x.numero)},
@@ -1201,7 +1287,7 @@ VIEWS.informe=id=>{
   const auds=Store.all('auditorias').sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||''));
   const aid=[id,audSel,auds[0]&&auds[0].id].find(x=>x&&audDe(x))||'';const a=audDe(aid);
   const selA=h('select',{id:'inf-aud',onchange:e=>{location.hash='#informe/'+e.target.value;}},auds.map(x=>h('option',{value:x.id,text:nombreAud(x)+' · '+fmt(x.fecha),selected:x.id===aid})));
-  if(!a)return [pageHead('Informe'),h('div',{class:'empty'},h('strong',null,'No hay auditorías'),h('p',null,'Crea una auditoría para ver su informe.'))];
+  if(!a)return [pageHead('Informe'),h('div',{class:'empty'},h('strong',null,'No hay auditorías'),h('p',null,h('a',{href:'#auditorias'},'Crea una auditoría'),' para ver su informe.'))];
   audSel=a.id;const hs=hzDe(a.id);const hoy=hoyISO();const doc=informeNodo(a,hs,hoy);
   const bC=botonCopiar(()=>informeTexto(a,hs,IDX,hoy),'Copiar informe');bC.id='inf-copiar';
   const bD=h('button',{type:'button',id:'inf-descargar',onclick:()=>protegido(bD,async()=>{
@@ -1210,12 +1296,14 @@ VIEWS.informe=id=>{
     // Las fotos guardadas como adjuntos de claude.ai no se verían fuera: se incrustan.
     for(const img of copia.querySelectorAll('img')){const s=img.getAttribute('src')||'';if(!s.startsWith('data:'))try{img.setAttribute('src',await dataUrlDe(s));}catch(e){img.replaceWith(h('p',{class:'muted small',text:'[Foto no disponible fuera de claude.ai]'}));}}
     const css=document.querySelector('style').textContent;
-    const html='<!doctype html><html lang="es"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:"><link rel="stylesheet" href="'+document.querySelector('link[rel=stylesheet]').href+'"><title>Informe de auditoría '+nombreAud(a).replace(/[<>&"]/g,'')+' '+a.fecha+' · Fundamento · Normativa SSOA Panamá</title><style>'+css+'</style><body class="solo-informe">'+copia.outerHTML+'</body></html>';
+    const html='<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:"><link rel="stylesheet" href="'+document.querySelector('link[rel=stylesheet]').href+'"><title>Informe de auditoría '+nombreAud(a).replace(/[<>&"]/g,'')+' '+a.fecha+' · Fundamento · Normativa SSOA Panamá</title><style>'+css+'</style><body class="solo-informe">'+copia.outerHTML+'</body></html>';
     await guardarArchivo('informe-auditoria-'+(a.proyecto||a.empresa||'ssoa').slice(0,40)+'-'+a.fecha+'.html',html,'text/html');},'Preparando…')},'Descargar informe (.html)');
-  return [pageHead('Informe','Vista lista para imprimir. Para un PDF, descarga el informe, ábrelo en el navegador e imprime (Ctrl+P) eligiendo "Guardar como PDF".'),
+  // Dentro de claude.ai imprimir está bloqueado: allí hay que descargar el informe.
+  const bP=Caps.claude?null:h('button',{type:'button',class:'primary',id:'inf-imprimir',onclick:()=>window.print()},'Imprimir o guardar PDF');
+  return [pageHead('Informe',bP?'Para un PDF, pulsa Imprimir y elige "Guardar como PDF" como impresora.':'Para un PDF, descarga el informe, ábrelo en el navegador e imprime (Ctrl+P) eligiendo "Guardar como PDF".'),
     h('section',{class:'panel','aria-label':'Controles del informe'},h('div',{class:'row'},h('label',{class:'f w2'},'Auditoría',selA)),
       hs.some(x=>x.borrador)?h('p',{class:'notice',text:'Hay hallazgos en borrador (importados de Vigía sin hallazgo tipo). Salen marcados en el informe.'}):null,
-      h('div',{class:'row'},bC,bD)),doc];};
+      h('div',{class:'row'},bP,bD,bC)),doc];};
 
 /* --- Respaldo e importación --- */
 let avisoExp='';// aviso del último respaldo (persistente: sigue en la página aunque guardarArchivo muestre su propio aviso)
@@ -1322,8 +1410,9 @@ window.addEventListener('hashchange',()=>{const{r,id}=rutaActual();
 window.addEventListener('beforeunload',e=>{if(edSucio()){e.preventDefault();e.returnValue='';}});
 
 (async()=>{render();await Store.init();const m=document.getElementById('modo');
-  if(Store.mode==='db'){m.textContent=Store.readOnly?'Solo lectura: no se pudieron leer los datos':'Guardado privado en tu cuenta de claude.ai';m.className='mode cloud';}
-  else{m.textContent=Store.readOnly?'Solo lectura: no se pudieron leer los datos del navegador':Store.sinLocal?'No se guarda: exporta antes de cerrar':Store.sinBase?'No se abrió tu espacio de claude.ai: se guarda solo en este navegador':'Guardado solo en este navegador: exporta respaldos';m.className='mode local';}
+  const corto=(a,b)=>[a,h('span',{class:'largo'},b)];// en teléfono solo se ve la primera parte
+  if(Store.mode==='db'){fill(m,Store.readOnly?'Solo lectura: no se pudieron leer los datos':corto('Guardado en tu cuenta',' de claude.ai, privado'));m.className='mode cloud';}
+  else{fill(m,Store.readOnly?'Solo lectura: no se pudieron leer los datos del navegador':Store.sinLocal?'No se guarda: exporta antes de cerrar':Store.sinBase?'No se abrió tu espacio de claude.ai: se guarda solo en este navegador':corto('Solo en este navegador',': exporta respaldos'));m.className='mode local';}
   render();})();
 /** Icono de la app instalada (solo existe desktop.app en su ventana): el mismo del favicon, centrado en 256 px */
 async function iconoApp(){const d=window.claude&&await window.claude.use('desktop');if(!d||!d.app)return;
