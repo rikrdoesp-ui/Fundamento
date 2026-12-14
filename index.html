@@ -5,13 +5,14 @@
 // Política de contenido para la web: solo carga Google Fonts y no puede enviar datos a ningún servidor.
 // Dentro de claude.ai no se pone: allí manda la de claude.ai y la app necesita su conexión.
 if(/\.github\.io$|^127\.0\.0\.1$/.test(location.hostname)){const m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';
-  m.content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; base-uri 'none'; form-action 'none'";document.head.append(m);}
+  m.content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'";document.head.append(m);}
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fundamento</title>
 <meta name="claude:search" content="Fundamento es una herramienta para auditorías ambientales y de seguridad y salud ocupacional en obras de Panamá. Cada hallazgo se asocia a hallazgos tipo de un catálogo que muestra el fundamento legal incumplido: norma, artículo y texto literal. Genera un informe imprimible y exporta los datos en JSON y CSV.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox=%220 0 64 70%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect x=%225%22 y=%220%22 width=%2228%22 height=%2220%22 rx=%224%22 fill=%22%23d6322b%22/%3E%3Crect x=%220%22 y=%2210%22 width=%2264%22 height=%2260%22 rx=%2214%22 fill=%22%230b4f6c%22/%3E%3Cpath d=%22M40.5 22.5C39 19.5 36 18 32 18C27.5 18 24.5 20.5 24.5 24C24.5 28 28.5 29.5 33 31C37.5 32.5 41 34.5 41 38.5C41 41.5 38.5 43.5 35 44.5C33.4 45 31.8 45.6 30.6 46.3M23.5 55.5C25 58.5 28 60 32 60C36.5 60 39.5 57.5 39.5 54C39.5 50 35.5 48.5 31 47C26.5 45.5 23 43.5 23 39.5C23 36.5 25.5 34.5 29 33.5C30.6 33 32.2 32.4 33.4 31.7%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%224.6%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox=%220 0 64 64%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230b4f6c%22/%3E%3Cpath d=%22M15 10H49V23H44.5C44 19.8 42.4 18.2 39 18.2H33V25.6H42V33H33V35.5C33 40 35.6 42.6 41 43V44H15V43C20.4 42.6 23 40 23 35.5V18.2H15Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M10 44H54V53H10Z%22 fill=%22%23e5443a%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0b4f6c" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b3446" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,8 +75,9 @@ a{color:var(--accent);text-underline-offset:2px}
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--band);color:var(--band-ink)}
 .top-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-block:14px 8px}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
-.brand .logo{flex-shrink:0;width:40px;height:44px}
-header.top .logo rect:nth-of-type(2){stroke:rgba(255,255,255,.55);stroke-width:2}
+.brand .logo{flex-shrink:0;width:44px;height:44px}
+/* sobre la franja azul sobra el recuadro: va solo la marca, más grande */
+header.top .logo rect{display:none}header.top .logo path{transform:scale(1.3);transform-origin:32px 31.5px}
 .brand h1{color:var(--band-ink)}
 .brand .sub{color:var(--band-muted);font-size:.9rem;margin-top:3px}
 .grow{flex:1 1 auto}
@@ -237,7 +239,7 @@ main h2,main section{scroll-margin-top:150px}
 @media screen and (max-width:700px){
   .largo,.brand .sub{display:none}
   .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-  .top-row{padding-block:8px;gap:8px}.top-row .grow{display:none}header.top .mode{margin-left:auto;font-size:.8rem;padding:3px 9px}.brand{gap:10px}.brand .logo{width:30px;height:33px}.brand h1{font-size:1.35rem}
+  .top-row{padding-block:8px;gap:8px}.top-row .grow{display:none}header.top .mode{margin-left:auto;font-size:.8rem;padding:3px 9px}.brand{gap:10px}.brand .logo{width:34px;height:34px}.brand h1{font-size:1.35rem}
   main{padding-block:20px calc(88px + env(safe-area-inset-bottom,0px));gap:20px}
   nav.tabs{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:var(--band);border-top:1px solid var(--band-line);padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
   nav.tabs a{flex-direction:column;justify-content:center;gap:2px;min-height:60px;padding:4px 2px;font-size:.8rem;border-bottom:none;border-top:3px solid transparent}
@@ -276,7 +278,7 @@ main h2,main section{scroll-margin-top:150px}
 .hoja h4{margin:14px 0 8px}
 .hoja .membrete{display:flex;flex-direction:column;gap:10px}
 .hoja .marca-inf{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
-.hoja .marca-inf .logo{width:30px;height:33px;flex-shrink:0}
+.hoja .marca-inf .logo{width:34px;height:34px;flex-shrink:0}
 .hoja .marca-inf p{line-height:1.35}
 .hoja .marca-inf strong{font-family:var(--font-head);font-weight:600;font-size:1.2rem}
 .hoja .marca-inf span{color:var(--muted);font-size:.9rem}
@@ -326,7 +328,7 @@ body.solo-informe .hoja tr,body.solo-informe .hoja li,body.solo-informe .hoja im
 <header class="top">
   <div class="wrap">
     <div class="top-row">
-      <div class="brand"><svg class="logo" viewBox="0 0 64 70" width="40" height="44" aria-hidden="true" focusable="false"><rect x="5" y="0" width="28" height="20" rx="4" fill="#d6322b"/><rect x="0" y="10" width="64" height="60" rx="14" fill="#0b4f6c"/><path d="M40.5 22.5C39 19.5 36 18 32 18C27.5 18 24.5 20.5 24.5 24C24.5 28 28.5 29.5 33 31C37.5 32.5 41 34.5 41 38.5C41 41.5 38.5 43.5 35 44.5C33.4 45 31.8 45.6 30.6 46.3M23.5 55.5C25 58.5 28 60 32 60C36.5 60 39.5 57.5 39.5 54C39.5 50 35.5 48.5 31 47C26.5 45.5 23 43.5 23 39.5C23 36.5 25.5 34.5 29 33.5C30.6 33 32.2 32.4 33.4 31.7" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/></svg><div><h1>Fundamento</h1><p class="sub">Normativa SSOA Panamá</p></div></div>
+      <div class="brand"><svg class="logo" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#0b4f6c"/><path d="M15 10H49V23H44.5C44 19.8 42.4 18.2 39 18.2H33V25.6H42V33H33V35.5C33 40 35.6 42.6 41 43V44H15V43C20.4 42.6 23 40 23 35.5V18.2H15Z" fill="#fff"/><path d="M10 44H54V53H10Z" fill="#e5443a"/></svg><div><h1>Fundamento</h1><p class="sub">Normativa SSOA Panamá</p></div></div>
       <div class="grow"></div>
       <span id="modo" class="mode" role="status">Cargando…</span>
     </div>
@@ -1414,10 +1416,10 @@ window.addEventListener('beforeunload',e=>{if(edSucio()){e.preventDefault();e.re
   if(Store.mode==='db'){fill(m,Store.readOnly?'Solo lectura: no se pudieron leer los datos':corto('Guardado en tu cuenta',' de claude.ai, privado'));m.className='mode cloud';}
   else{fill(m,Store.readOnly?'Solo lectura: no se pudieron leer los datos del navegador':Store.sinLocal?'No se guarda: exporta antes de cerrar':Store.sinBase?'No se abrió tu espacio de claude.ai: se guarda solo en este navegador':corto('Solo en este navegador',': exporta respaldos'));m.className='mode local';}
   render();})();
-/** Icono de la app instalada (solo existe desktop.app en su ventana): el mismo del favicon, centrado en 256 px */
+/** Icono de la app instalada (solo existe desktop.app en su ventana): el mismo del favicon, a 256 px */
 async function iconoApp(){const d=window.claude&&await window.claude.use('desktop');if(!d||!d.app)return;
   const i=new Image();i.src=document.querySelector('link[rel=icon]').href;await i.decode();
-  const c=document.createElement('canvas');c.width=c.height=256;c.getContext('2d').drawImage(i,17,6,222,243);await d.app.dock.setIcon(c.toDataURL('image/png'));}
+  const c=document.createElement('canvas');c.width=c.height=256;c.getContext('2d').drawImage(i,0,0,256,256);await d.app.dock.setIcon(c.toDataURL('image/png'));}
 iconoApp().catch(e=>console.error(e));
 </script>
 </html>

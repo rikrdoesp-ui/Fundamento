@@ -806,6 +806,7 @@ test('11 y 12. concordancia de "no encontrado" y código sobrante eliminado', ()
   for(const muerto of ['nivelGravedad','tpl-logo','.item-row .txt'])assert.ok(!html.includes(muerto),muerto);
   assert.ok(html.includes("document.querySelector('header.top .logo')")); // el logo del informe sale de la cabecera
   assert.equal((html.match(/<svg class="logo"/g)||[]).length,1);
+  assert.equal(html.split('M15 10H49V23H44.5').length-1,2); // la cabecera y la pestaña llevan el mismo dibujo
 });
 
 test('todo el JavaScript del HTML compila (las demás pruebas solo cargan el núcleo y Store)', () => {
